@@ -270,11 +270,11 @@ def render_calculation(
     soil: SoilProperties,
     wall: WallGeometry,
     surcharge: float = 0.0,
-) -> str:
-    """Render a complete trial wedge calculation using handcalcs.
+) -> dict:
+    """Perform a complete trial wedge calculation with comparison to Coulomb's method.
 
-    This function demonstrates the use of handcalcs to format
-    engineering calculations in a readable format.
+    This function calculates the active earth pressure using both the trial
+    wedge method and Coulomb's analytical method for comparison.
 
     Args:
         soil: Soil properties
@@ -282,7 +282,8 @@ def render_calculation(
         surcharge: Uniform surcharge (kPa)
 
     Returns:
-        LaTeX string of the formatted calculation
+        Dictionary containing calculation results including input parameters,
+        Coulomb Ka coefficient, and critical wedge results
     """
     # Input parameters
     gamma = soil.gamma  # kN/m³
